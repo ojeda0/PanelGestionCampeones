@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;600&display=swap');
+
+:root {
+    --fondo-principal: #010a13;
+    --fondo-tabla: #091428;
+    --fondo-fila-par: #0a1428;
+    --fondo-fila-impar: #0e1c36;
+    --fondo-hover: #1e282d;
+    --dorado-principal: #c89b3c;
+    --dorado-claro: #f0e6d2;
+    --dorado-borde: #785a28;
+    --azul-hextech: #0ac8b9;
+    --rojo-peligro: #e84057;
+    --texto-secundario: #a09b8c;
+}
+
+/* Corregido: '*' en lugar de '-' */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--fondo-principal);
+    background-image: radial-gradient(circle at top, #0a2540 0%, #010a13 70%);
+    color: var(--dorado-claro);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+h1 {
+    font-family: 'Cinzel', serif;
+    color: var(--dorado-principal);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    text-align: center;
+    text-shadow: 0 2px 10px rgba(200, 155, 60, 0.3);
+    border-bottom: 2px solid var(--dorado-borde);
+    padding-bottom: 10px;
+}
+
+table {
+    width: 100%;
+    max-width: 900px;
+    border-collapse: collapse;
+    background-color: var(--fondo-tabla);
+    border: 1px solid var(--dorado-borde);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 15px rgba(200, 155, 60, 0.15);
+    border-radius: 6px;
+    overflow: hidden;
+    table-layout: fixed; /* Mantiene el ancho de columnas estable al añadir/quitar filas */
+}
+
+thead {
+    background: linear-gradient(180deg, #1e2328 0%, #111417 100%);
+    border-bottom: 2px solid var(--dorado-principal);
+}
+
+th {
+    font-family: 'Cinzel', serif;
+    color: var(--dorado-principal);
+    font-size: 0.95rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 18px 20px;
+    text-align: left;
+}
+
+tbody tr {
+    border-bottom: 1px solid rgba(120, 90, 40, 0.3);
+    background-color: var(--fondo-fila-impar);
+    transition: background-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+tbody tr:nth-child(even) {
+    background-color: var(--fondo-fila-par);
+}
+
+tbody tr:hover {
+    background-color: var(--fondo-hover);
+    box-shadow: inset 4px 0 0 var(--azul-hextech);
+}
+
+/* Clase útil para cuando filtres filas desde JS sin borrarlas del DOM */
+tbody tr.oculto {
+    display: none;
+}
+
+/* Clase opcional para destacar el campeón con máximo de victorias */
+tbody tr.destacado {
+    background-color: rgba(10, 200, 185, 0.12);
+    box-shadow: inset 4px 0 0 var(--dorado-principal);
+}
+
+td {
+    padding: 15px 20px;
+    font-size: 0.95rem;
+    color: var(--dorado-claro);
+    vertical-align: middle;
+}
+
+/* --- CLASES SEMÁNTICAS (Inmunes a cambios de orden o columnas extra) --- */
+
+.col-nombre {
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.col-posicion {
+    color: var(--dorado-claro);
+}
+
+.col-region {
+    color: var(--texto-secundario);
+}
+
+.col-dificultad {
+    font-weight: 600;
+}
+
+/* Colores opcionales según dificultad */
+.dif-baja { color: #2ecc71; }
+.dif-media { color: var(--dorado-principal); }
+.dif-alta { color: var(--rojo-peligro); }
+
+.col-victorias {
+    font-weight: 600;
+    color: var(--azul-hextech);
+    font-variant-numeric: tabular-nums; /* Alinea los números verticalmente */
+}
+
+/* Columna opcional por si añades botones de borrar/editar */
+.col-acciones {
+    text-align: right;
+    width: 110px;
+}
+
+.btn-eliminar {
+    background: transparent;
+    border: 1px solid var(--rojo-peligro);
+    color: var(--rojo-peligro);
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s ease;
+}
+
+.btn-eliminar:hover {
+    background: var(--rojo-peligro);
+    color: #ffffff;
+}
+
+/* Mensaje cuando no hay filas visibles o está vacío */
+tbody:empty::after {
+    content: "No hay campeones en la tabla.";
+    display: table-cell;
+    padding: 25px;
+    text-align: center;
+    color: var(--texto-secundario);
+    font-style: italic;
+}

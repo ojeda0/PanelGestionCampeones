@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Gestión de Campeones LoL</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="campeon.js" defer></script>
+    <script src="funciones.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <h1>Tabla de Campeones</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th><a onclick="ordenar_por(nombre)">Nombre</a></th>
+                <th><a onclick="ordenar_por(posicion)">Posición</a></th>
+                <th><a onclick="ordenar_por(region)">Región</a></th>
+                <th><a onclick="ordenar_por(dificultad)">Dificultad</a></th>
+                <th><a onclick="ordenar_por(victorias)">Victorias</a></th>
+            </tr>
+        </thead>
+
+        <tbody id="cuerpoTabla">
+
+        </tbody>
+    </table>
+
+    <br>
+
+    <button onclick="filtrar_nombre()">Filtrar por nombre</button>
+
+    <br>
+
+    <button onclick="limpiar_filtro()">Limpiar el filtro</button>
+
+    <br>
+
+    <button onclick="mostrar_maximo_minimo(campeones)">Máximo y mínimo de victorias</button>
+
+    <br>
+
+    <button onclick="vaciar_tabla()">Vaciar tabla</button>
+</body>
+</html>
